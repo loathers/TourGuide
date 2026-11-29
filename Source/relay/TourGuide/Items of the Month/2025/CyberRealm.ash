@@ -1,4 +1,3 @@
-// 2025
 //CyberRealm
 RegisterTaskGenerationFunction("IOTYCyberRealmGenerateTasks");
 void IOTYCyberRealmGenerateTasks(ChecklistEntry [int] task_entries, ChecklistEntry [int] optional_task_entries, ChecklistEntry [int] future_task_entries)
@@ -111,25 +110,28 @@ void IOTYCyberRealmGenerateTasks(ChecklistEntry [int] task_entries, ChecklistEnt
 			}			
 			if (zone3Turns < 9) {			
 				description.listAppend(9 - zone3Turns + " combats until Zone 3 Eleres test.");
+				description.listAppend(HTMLGenerateSpanFont("Zone 3 reward: " + cyberrealm3reward, color));
 			}
 			else if (zone3Turns == 9)
 			{
 				description.listAppend(HTMLGenerateSpanFont("Get 11 eleres for the Cyberzone 3 test", "blue"));
 				image_name = "__skill overclock(10)";
+				description.listAppend(HTMLGenerateSpanFont("Zone 3 reward: " + cyberrealm3reward, color));
 			}
 			else if (zone3Turns < 19) 
 			{			
 				description.listAppend(19 - zone3Turns + " combats until Zone 3 reward.");
+				description.listAppend(HTMLGenerateSpanFont("Zone 3 reward: " + cyberrealm3reward, color));
 			}
 			else if (zone3Turns == 19)
 			{
 				description.listAppend(HTMLGenerateSpanFont("Cyberzone 3 reward!", "green"));
 				image_name = "__skill sleep(5)";
+				description.listAppend(HTMLGenerateSpanFont("Zone 3 reward: " + cyberrealm3reward, color));
 			}
 			else if (zone3Turns > 19) {			
 				description.listAppend(HTMLGenerateSpanFont("Cyberzone 3 finished.", "grey"));
 			}
-			description.listAppend(HTMLGenerateSpanFont("Zone 3 reward: " + cyberrealm3reward, color));
 		}
 				
 		if (($locations[Cyberzone 1,Cyberzone 2,Cyberzone 3] contains __last_adventure_location))
@@ -155,20 +157,4 @@ void IOTYCyberRealmGenerateTasks(ChecklistEntry [int] task_entries, ChecklistEnt
 				}
 			}
 		}
-}
-
-RegisterResourceGenerationFunction("IOTYCyberRealmGenerateResource");
-void IOTYCyberRealmGenerateResource(ChecklistEntry [int] resource_entries)
-{
-    if ($item[server room key].available_amount() < 1) return;
-    
-    int CyberFree = clampi(10 - get_property_int("_cyberFreeFights"), 0, 10);
-	string url;
-	string [int] description;
-
-    if (get_property_int("_cyberFreeFights") < 10 && lookupSkill("OVERCLOCK(10)").have_skill()) {
-        string url = "place.php?whichplace=CyberRealm";
-		description.listAppend("Hack into the system!");
-		resource_entries.listAppend(ChecklistEntryMake("__skill stats+++", url, ChecklistSubentryMake(pluralise(CyberFree, "CyberRealm fight", "CyberRealm fights"), "", description), 0).ChecklistEntrySetCombinationTag("daily free fight").ChecklistEntrySetIDTag("CyberRealm free fight"));
-    }
 }
