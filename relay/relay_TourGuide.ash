@@ -58549,7 +58549,7 @@ void IOTYCyberRealmGenerateTasks(ChecklistEntry [int] task_entries, ChecklistEnt
 			int calendarday = ((gameday_to_int() % 8) + 1);
 			string cyberrealm3reward;
 			string color;
-			switch (calendarday % 8) {
+			switch (calendarday) {
 				case 1:
 					cyberrealm3reward = "cybertattoo";
 					color = "grey";
